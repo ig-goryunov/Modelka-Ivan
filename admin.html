@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Написать пост</title>
+        <link rel="stylesheet" href="style/style2.css">
+    </head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <img src="Tank-logo.png" class="logo-im">
+            <nav class="nav" id="nav">
+                <a href="modelism-home.html">Главная</a>
+                <a href="modelism-project.html">Посты</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="modeloh">
+        <div class="admin-item">
+            <h1>Расскажите о своей работе!</h1>
+            <p>Напишите и опублиуйте пост о своей работе</p>
+            <button class="btn" id="showForm">Написать пост</button>
+        </div>
+
+        <form class="form" id="form" hidden>
+            <div>
+                <label for="title">Заголовок</label>
+                <input id="title" type="text" placeholder="Название проекта" />
+            </div>
+
+            <div>
+                <label for="text">Описание</label>
+                <textarea id="text" placeholder="Пишите подробно, развёрнуто. Обязательно указать автора работы, масштаб."></textarea>
+            </div>
+
+            <div>
+                <label for="img1">Главная картинка</label>
+                <input class="img-input" id="img1" type="file" accept="image/*"/>
+            </div>
+
+            <div class="row">
+                <button class="btn" type="submit">Опубликовать</button>
+                <button class="btn secondary" type="button" id="cancel">Отмена</button>
+            </div>
+        </form>
+        <div class="admin-list" id="list"></div>
+    </section>
+    <script src="data.js"></script>
+    <script>
+        var form = document.getElementById("form");
+        var listBox = document.getElementById("list");
+
+        document.getElementById("showForm").addEventListener("click", function () {
+            form.hidden = false;
+            document.getElementById("title").focus();
+        });
+        document.getElementById("cancel").addEventListener("click", function () {
+            form.hidden = true;
+            form.reset();
+        });
+
+        function renderList() {
+            var list = getCases();
+            if (!list.length) {
+                listBox.innerHTML = "<p>Пока нет проектов</p>";
+                return;
+            }
+            listBox.innerHTML = list.map(function (c) {
+                return '<div class="admin-item">' +
+                    '<div><b>' + c.title + '</b><br>' +
+                    '<span class="muted">' + (c.text || "") + '</span></div>' +
+                    '<div class="admin-actions">' +
+                    '<a class="btn secondary" href="project.html?id=' + c.id + '">Открыть</a>' +
+                    '<button class="btn danger" data-id="' + c.id + '">Удалить</button>'
+                    '</div></div>';
+            }).join("");
+        }
+
+        listBox.addEventListener("click", function (e) {
+            var btn = e.target.closest("button[data-id]");
+            if (!btn) return;
+            var id = btn.getAttribute("data-id");
+            var list = getCases().filter(function (c) {
+                return String(c.id) !== String(id);
+            });
+            saveCases(list);
+            renderList();
+        });
+
+        function readImage(file) {
+            return new Promise(function (resolve) {
+                var reader = new FileReader();
+                reader.onload = function () {
+                    var img = new Image();
+                    img.onload = function () {
+                        var max = 1000;
+                        var w = img.width;
+                        var h = img.height;
+                        if (w > max) {
+                            h = Math.round(h * max / w)
+                            w = max;
+                        }
+                        var canvas = document.createElement("canvas");
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL("image/jpeg", 0.7));
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+
+            var title = document.getElementById("title").value.trim();
+            var text = document.getElementById("text").value.trim();
+            if (!title) return;
+
+            var inputs = document.querySelectorAll(".img-input");
+            var files = [];
+            for (var i = 0; i < inputs.length; i++) {
+                if (inputs[i].files[0]) files.push(inputs[i].files[0]);
+            }
+
+            Promise.all(files.map(readImage)).then(function (images) {
+                var list = getCases();
+                list.push({
+                    id: String(Date.now()),
+                    title: title,
+                    text: text,
+                    images: images
+                });
+                saveCases(list);
+
+                form.reset();
+                form.hidden = true;
+                renderList();
+            });
+        });
+
+        renderList();
+    </script>
+</body>
+</html>

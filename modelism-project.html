@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Моделька - Проекты</title>
+        <link rel="icon" type="image/png" href="logo-page.png" sizes="96x96">
+        <meta name="description" content="Моделька - стендовый моделизм. Каталог моделей, обзоры моделей, проекты, обсуждения" />
+        <link rel="stylesheet" href="style/style2.css" />
+    </head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <img src="Tank-logo.png" class="logo-im">
+            <nav class="nav" id="nav">
+                <a href="modelism-catalog.html">Каталог</a>
+                <a href="modelism-obzor.html">Обзоры</a>
+                <a href="modelism-home.html">Главная</a>
+                <a href="admin.html">Написать пост</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="modelka" id="first">
+        <div class="info">
+            <h1 class="info-text" align="center">Моделька</h1>
+            <h3 class="info-text" align="center">Проекты</h3>
+            <a href="admin.html">Опубликовать проект</a>
+        </div>
+    </section>
+
+    <div class="nevidimka"></div>
+
+    <div class="instr">
+        <div class="home-pages-3">
+            <p class="small-cat">Вечер у камина</p>
+            <img src="https://karopka.ru/storage/content/f/8/0/7/a/dd035348db556de53b65b14649d0f204d36.jpg" class="page-img" alt="Вечер у камина">
+            <p>Автор: Sergey Popov</p>
+            <a href="https://karopka.ru/work/01a18801-83eb-713a-878a-de90eb6f59bf">Смотреть</a>
+        </div>
+
+        <div class="home-pages-3">
+            <p class="small-cat">"Контратака"</p>
+            <img src="https://karopka.ru/storage/content/3/8/7/f/b/bc07c17d4e8ef45f15a07660a36e8abda5d.jpg" class="page-img" alt="Контратака">
+            <p>Автор: Александр Жаров</p>
+            <p>Производитель: "Звезда", "Восточный экспресс"</p>
+            <p>Масштаб модели: 1:35</p>
+            <p>Для диорамы использовались танк КВ от "Звезды". Немецкая "Прага" от "Восточного экспресса"...</p>
+            <a href="https://karopka.ru/work/01a181bc-7305-730f-82c9-700992f2d596">Смотреть</a>
+        </div>
+
+        <div class="home-pages-3">
+            <p class="small-cat">Жить хорошо!</p>
+            <img src="https://karopka.ru/resize/content/e/7/1/0/f/7b34e50eda38b20abc3ae250dd85eaf23ba.jpg" class="page-img" alt="Жить хорошо!">
+            <p>Автор: Sergey Popov</p>
+            <p>Производитель: бочка от Моделстрой. троица Armor35</p>
+            <p>Масштаб модели: 1:48</p>
+            <p>Виньетка по мотивам "Кавказской пленницы"....</p>
+            <a href="https://karopka.ru/work/01a187f9-d516-73bf-b62b-295d90bde1ae">Смотреть</a>
+        </div>
+
+        <div id="cards" class="cards-grid"></div>
+    </div>
+
+    <div class="nevidimka"></div>
+
+    <div class="footer">
+        <p align="left">© 2026 Моделька.ру. Все права защищены, сборки моделей принадлежат их авторам</p>
+        <p align="right">Мартышов Иван</p>
+    </div>
+
+    <script src="data.js"></script>
+    <script>
+        var cards = document.getElementById("cards");
+        var list = getCases();
+
+        cards.innerHTML = list.map(function (c) {
+            var img = (c.images && c.images[0])
+                ? '<img class="card-img" src="' + c.images[0] + '" alt="">'
+                : '<div class="card-img"></div>';
+
+            return '<a class="card" href="project.html?id=' + c.id + '">' +
+                img +
+                '<div class="card-body">' +
+                '<h3>' + c.title + '</h3>' +
+                '<p>' + (c.text || "") + '</p>' +
+                '<span class="btn">Смотреть</span>' +
+                '</div></a>';
+        }).join("");
+    </script>
+</body>
+</html>

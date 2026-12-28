@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Моделька - Проект</title>
+        <link rel="icon" type="image/png" href="logo-page.png" sizes="96x96">
+        <meta name="description" content="Моделька - стендовый моделизм. Проект" />
+        <link rel="stylesheet" href="style/style2.css" />
+    </head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <img src="Tank-logo.png" class="logo-im">
+            <nav class="nav" id="nav">
+                <a href="modelism-catalog.html">Каталог</a>
+                <a href="modelism-obzor.html">Обзоры</a>
+                <a href="modelism-project.html">Проекты</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="project" id="project">
+        <div class="project-inner" id="project-inner">
+            <p class="project-empty">Загрузка...</p>
+        </div>
+    </section>
+
+    <div class="nevidimka"></div>
+
+    <div class="footer">
+        <p align="left">© 2026 Моделька.ру. Все права защищены, сборки моделей принадлежат их авторам</p>
+        <p align="right">Мартышов Иван</p>
+    </div>
+
+    <script src="data.js"></script>
+    <script>
+        (function () {
+            var box = document.getElementById("project-inner");
+
+            function getParam(name) {
+                var params = new URLSearchParams(window.location.search);
+                return params.get(name);
+            }
+
+            function escapeHtml(s) {
+                return String(s == null ? "" : s)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+            }
+
+            function renderEmpty(message) {
+                box.innerHTML = '<p class="project-empty">' + escapeHtml(message) + '</p>';
+            }
+
+            var id = getParam("id");
+            if (!id) {
+                renderEmpty("Проект не найден: не указан id.");
+                return;
+            }
+
+            var item = getCase(id);
+            if (!item) {
+                renderEmpty("Проект с id=" + id + " не найден.");
+                return;
+            }
+
+            var images = (item.images && item.images.length)
+                ? item.images
+                : [];
+
+            var mainImg = images.length
+                ? '<img class="project-main-img" src="' + images[0] + '" alt="' + escapeHtml(item.title) + '">'
+                : '<div class="project-main-img project-no-img">Нет изображения</div>';
+
+            var gallery = images.length > 1
+                ? '<div class="project-gallery">' +
+                    images.slice(1).map(function (src) {
+                        return '<img class="project-gallery-img" src="' + src + '" alt="">';
+                    }).join("") +
+                  '</div>'
+                : "";
+
+            var textHtml = item.text
+                ? '<p class="project-text">' + escapeHtml(item.text).replace(/\n/g, "<br>") + '</p>'
+                : '<p class="project-text project-text-empty">Описание не указано.</p>';
+
+            box.innerHTML =
+                '<div class="project-left">' +
+                    mainImg +
+                '</div>' +
+                '<div class="project-right">' +
+                    '<h1 class="project-title">' + escapeHtml(item.title) + '</h1>' +
+                    textHtml +
+                    gallery +
+                    '<a class="btn project-back" href="modelism-project.html">← Все проекты</a>' +
+                '</div>';
+
+            document.title = "Моделька - " + (item.title || "Проект");
+        })();
+    </script>
+</body>
+</html>

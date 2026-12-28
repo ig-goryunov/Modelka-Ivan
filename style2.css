@@ -1,0 +1,340 @@
+body {
+    background-color: rgb(251, 255, 247);
+    margin: 0;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 15px;
+    align-items: center;
+    justify-content: center;
+}
+
+h1, h2, h3 {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    margin: 0;
+    font-weight: 700;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #079d3e;
+    border-bottom: 1px solid rgb(4, 58, 14);
+}
+
+.logo-im {
+    width: 200px;
+}
+
+.nav a {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgb(13, 9, 40);
+    gap: 20px;
+    text-decoration: none;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    min-height: 72px;
+}
+
+.obzor {
+    border-radius: 30px;
+}
+
+a {
+    color: rgb(12, 3, 33);
+    text-decoration: none;
+}
+
+.instr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.home-pages {
+    border-radius: 20px;
+    display: grid;
+    background-color: #0fdc5a;
+    text-decoration: none;
+    width: 400px;
+    height: 350px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.home-pages-2 {
+    border-radius: 20px;
+    display: grid;
+    background-color: #0fdc5a;
+    width: 400px;
+    height: 480px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.home-pages-3 {
+    border-radius: 20px;
+    display: grid;
+    background-color: #0fdc5a;
+    text-decoration: none;
+    width: 400px;
+    height: 550px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: center;
+    align-content: start;
+    justify-items: center;
+}
+
+.page-img {
+    width: 280px;
+    border-radius: 15px;
+}
+
+.nevidimka {
+    height: 67px;
+}
+
+.modelka {
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    display: flex;
+}
+
+.small-cat {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.footer {
+    display: grid;
+    height: 50px;
+    padding: 20px;
+    grid-template-columns: 1fr 1fr;
+    background-color: #009a45;
+}
+
+.no-oow {
+    display: flex;
+}
+
+.inf-aut {
+    display: grid;
+    background-color: #079d3e;
+    gap: 10px;
+}
+
+.six {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    margin: 0;
+    font-weight: 700;
+}
+
+.obzorium {
+    width: 500px;
+    height: auto;
+}
+
+.admin-item {
+    display: grid;
+    align-items: center;
+    justify-content: center;
+}
+
+.modeloh {
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.admin-list {
+    gap: 20px;
+    background-color: rgb(248, 248, 248);
+    border-radius: 10px;
+    width: 1500px;
+}
+
+/* --- Сетка карточек, добавленных через admin.html --- */
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.cards-grid .card {
+    display: flex;
+    flex-direction: column;
+    background: #0fdc5a;
+    border-radius: 20px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    padding: 10px;
+    gap: 10px;
+    box-sizing: border-box;
+    height: 100%;
+}
+
+.cards-grid .card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    background: #d9f5e3;
+    display: block;
+}
+
+.cards-grid .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.cards-grid .card-body h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.cards-grid .card-body p {
+    margin: 0;
+    font-size: 14px;
+    color: #222;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cards-grid .card-body .btn {
+    margin-top: auto;
+    align-self: flex-start;
+    background: #079d3e;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* --- Страница проекта --- */
+
+.project {
+    display: flex;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.project-inner {
+    display: grid;
+    grid-template-columns: minmax(280px, 520px) 1fr;
+    gap: 30px;
+    width: 100%;
+    max-width: 1300px;
+    align-items: start;
+}
+
+.project-left {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.project-main-img {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    border-radius: 15px;
+    background: #eef7f0;
+    display: block;
+}
+
+.project-no-img {
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-style: italic;
+}
+
+.project-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.project-title {
+    font-size: 26px;
+    margin: 0;
+}
+
+.project-text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    white-space: normal;
+    word-break: break-word;
+}
+
+.project-text-empty {
+    color: #666;
+    font-style: italic;
+}
+
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.project-gallery-img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #eef7f0;
+    display: block;
+}
+
+.project-back {
+    align-self: flex-start;
+    background: #079d3e;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.project-empty {
+    color: #666;
+    font-style: italic;
+    padding: 20px;
+}
+
+@media (max-width: 900px) {
+    .project-inner {
+        grid-template-columns: 1fr;
+    }
+}
